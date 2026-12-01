@@ -32,7 +32,7 @@
     "@wordpress/element": "^6.2.0",
     "@wordpress/i18n": "^5.2.0",
     "@wordpress/icons": "^10.2.0",
-    "@wordpress/scripts": "^26.0.0"
+    "@wordpress/scripts": "^37.2.0"
   },
   "dependencies": {
     "chart.js": "^4.6.1",
