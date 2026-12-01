@@ -7,13 +7,6 @@
 class Ts_Upgrade_To_Pro_AC {
 
 	/**
-	 * The capability users should have to view the page.
-	 *
-	 * @var string $minimum_capability
-	 */
-	public static $minimum_capability = 'manage_options';
-
-	/**
 	 * Plugin name.
 	 *
 	 * @var string
@@ -30,22 +23,6 @@ class Ts_Upgrade_To_Pro_AC {
 	public static $plugin_prefix = '';
 
 	/**
-	 * Plugins page path.
-	 *
-	 * @var string
-	 * @access public
-	 */
-	public static $plugin_page = '';
-
-	/**
-	 * Plugins plugin local.
-	 *
-	 * @var string
-	 * @access public
-	 */
-	public static $plugin_locale = '';
-
-	/**
 	 * Plugin folder name.
 	 *
 	 * @var string
@@ -54,36 +31,12 @@ class Ts_Upgrade_To_Pro_AC {
 	public static $plugin_folder = '';
 
 	/**
-	 * Plugin url.
-	 *
-	 * @var string
-	 * @access public
-	 */
-	public static $plugin_url = '';
-
-	/**
 	 * Template path.
 	 *
 	 * @var string
 	 * @access public
 	 */
 	public static $template_base = '';
-
-	/**
-	 * Slug on Main menu.
-	 *
-	 * @var string
-	 * @access public
-	 */
-	public static $plugin_slug = '';
-
-	/**
-	 * Slug for Upgrade to Pro submenu.
-	 *
-	 * @var string
-	 * @access public
-	 */
-	public static $ts_utp_submenu_slug = '';
 
 	/**
 	 * Item ID of Trial Version Download.
@@ -104,33 +57,21 @@ class Ts_Upgrade_To_Pro_AC {
 	/**
 	 * Initialization of hooks.
 	 *
-	 * @param string $ts_plugin_mame Name of the Plugin.
-	 * @param string $ts_plugin_prefix Prefix of the Plugin.
-	 * @param string $ts_plugin_page Settings page of Plugin.
-	 * @param string $ts_plugin_locale Locale of the Plugin.
+	 * @param string $ts_plugin_name        Name of the Plugin.
+	 * @param string $ts_plugin_prefix      Prefix of the Plugin.
 	 * @param string $ts_plugin_folder_name Plugin folder name.
-	 * @param string $ts_plugin_slug Plugin Slug.
-	 * @param string $utp_submenu_slug Submenu Slug.
 	 */
-	public function __construct( $ts_plugin_mame = '', $ts_plugin_prefix = '', $ts_plugin_page = '', $ts_plugin_locale = '', $ts_plugin_folder_name = '', $ts_plugin_slug = '', $utp_submenu_slug = '' ) {
+	public function __construct( $ts_plugin_name = '', $ts_plugin_prefix = '', $ts_plugin_folder_name = '' ) {
 
-		self::$plugin_name         = $ts_plugin_mame;
-		self::$plugin_prefix       = $ts_plugin_prefix;
-		self::$plugin_page         = $ts_plugin_page;
-		self::$plugin_locale       = $ts_plugin_locale;
-		self::$plugin_slug         = $ts_plugin_slug;
-		self::$ts_utp_submenu_slug = ( '' === $utp_submenu_slug ) ? self::$plugin_slug : $utp_submenu_slug;
+		self::$plugin_name   = $ts_plugin_name;
+		self::$plugin_prefix = $ts_plugin_prefix;
 
-		add_action( self::$plugin_prefix . '_add_submenu', array( &$this, 'ts_add_submenu' ) );
 		add_action( 'admin_notices', array( &$this, 'ts_lite_trial_purchase_notices' ) );
-		add_action( self::$plugin_prefix . '_add_settings_tab', array( &$this, 'ts_add_new_settings_tab' ) );
-		add_action( self::$plugin_prefix . '_add_tab_content', array( $this, 'ts_upgrade_to_pro_content' ) );
 		add_action( self::$plugin_prefix . '_after_settings_page_form', array( &$this, 'ts_add_upgrade_to_pro_modal' ) );
 		add_action( 'admin_enqueue_scripts', array( &$this, 'ts_custom_notice_style' ) );
 		add_action( 'wp_ajax_wcal_dismiss_upgrade_to_pro', array( &$this, 'dismiss_upgrade_to_pro_notice' ) );
 
 		self::$plugin_folder = $ts_plugin_folder_name;
-		self::$plugin_url    = $this->ts_get_plugin_url();
 		self::$template_base = $this->ts_get_template_path();
 	}
 
@@ -160,19 +101,6 @@ class Ts_Upgrade_To_Pro_AC {
 	}
 
 	/**
-	 * Showing FB Settings page on Upgrade to Pro page.
-	 *
-	 * @access public
-	 * @since  7.7
-	 * @return void
-	 */
-	public function ts_upgrade_to_pro_content() {
-		if ( isset( $_GET['action'] ) && 'upgrade_to_pro_page' === $_GET['action'] ) { // phpcs:ignore.
-			WCAP_Pro_Settings::wcap_fb_settings();
-		}
-	}
-
-	/**
 	 * Register the Dashboard Page which is later hidden but this pages
 	 * is used to render the Welcome page.
 	 *
@@ -190,33 +118,6 @@ class Ts_Upgrade_To_Pro_AC {
 			'',
 			$wpefield_version
 		);
-	}
-
-	/**
-	 * Adds a subment to the main menu of the plugin
-	 *
-	 * @since 7.7
-	 */
-	public function ts_add_submenu() {
-
-		$page = add_submenu_page(
-			self::$plugin_slug,
-			__( 'Upgrade to Pro', 'woocommerce-abandoned-cart' ),
-			__( 'Upgrade to Pro', 'woocommerce-abandoned-cart' ),
-			self::$minimum_capability,
-			self::$plugin_slug . '&action=upgrade_to_pro_page',
-			array( $this, 'ts_lite_upgrade_to_pro_callback' )
-		);
-	}
-
-	/**
-	 * Upgrade to pro link
-	 *
-	 * @since 1.5
-	 */
-	public static function ts_lite_upgrade_to_pro_callback() {
-
-		echo '<h1>LOAding</h1>';
 	}
 
 	/**
@@ -271,22 +172,6 @@ class Ts_Upgrade_To_Pro_AC {
 	}
 
 	/**
-	 * Add a new tab on the settings page.
-	 *
-	 * @since 7.7
-	 */
-	public function ts_add_new_settings_tab() {
-		$upgrade_to_pro_page = '';
-		if ( isset( $_GET['action'] ) && $_GET['action'] == 'upgrade_to_pro_page' ) { // phpcs:ignore.
-			$upgrade_to_pro_page = 'nav-tab-active';
-		}
-		$ts_plugins_page_url = self::$plugin_page . '&action=upgrade_to_pro_page';
-		?>
-		<a href="<?php echo $ts_plugins_page_url; ?>" class="nav-tab <?php echo $upgrade_to_pro_page; ?>"> <?php _e( 'Upgrade to Pro', self::$plugin_locale ); // phpcs:ignore. ?> </a> 
-		<?php
-	}
-
-	/**
 	 * Adds a modal to display the Upgrade to Pro content.
 	 *
 	 * @since 7.7
@@ -307,17 +192,6 @@ class Ts_Upgrade_To_Pro_AC {
 			);
 			echo ob_get_clean(); // phpcs:ignore.
 		}
-	}
-
-	/**
-	 * This function returns the plugin url
-	 *
-	 * @access public
-	 * @since 7.7
-	 * @return string
-	 */
-	public function ts_get_plugin_url() {
-		return plugins_url() . '/' . self::$plugin_folder;
 	}
 
 	/**

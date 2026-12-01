@@ -1,5 +1,6 @@
 # Excluded from the release zip (wp dist-archive and the 10up deploy action read this file).
 .git
+.github
 .gitignore
 .distignore
 .DS_Store
@@ -10,8 +11,11 @@ desktop.ini
 *.orig
 *.swp
 node_modules
+package-lock.json
 # src, package.json and webpack.config.js stay: WordPress.org asks for the source of the built JS.
 Dangerfile
 Gemfile
 Gemfile.lock
 tyche-phpcs.xml
+.vipgoci_options
+.vipgoci_phpcs_skip_folders
