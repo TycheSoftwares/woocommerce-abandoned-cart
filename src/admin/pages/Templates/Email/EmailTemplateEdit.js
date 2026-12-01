@@ -336,7 +336,10 @@ const EmailTemplateEdit = () => {
 				</SettingRow>
 
 				{ /* Send This Email */ }
-				<SettingRow label={ __( 'Send this Email', 'woocommerce-abandoned-cart' ) }>
+				<SettingRow
+					label={ __( 'Send this Email', 'woocommerce-abandoned-cart' ) }
+					tooltip={ __( 'How long after the cart is abandoned this email is sent', 'woocommerce-abandoned-cart' ) }
+				>
 					<div className="wcap-et-send-after">
 						<SelectControl
 							value={ String( form.frequency ) }
@@ -468,7 +471,10 @@ const EmailTemplateEdit = () => {
 
 				{ isUniqueCoupon && (
 					<>
-						<SettingRow label={ __( 'Discount Type', 'woocommerce-abandoned-cart' ) }>
+						<SettingRow
+							label={ __( 'Discount Type', 'woocommerce-abandoned-cart' ) }
+							tooltip={ __( 'Whether the coupon takes a percentage or a fixed amount off the cart.', 'woocommerce-abandoned-cart' ) }
+						>
 							<SelectControl
 								value={ form.discount_type }
 								options={ [

@@ -2,16 +2,38 @@ name: Deploy to WordPress.org
 on:
   push:
     tags:
-    - "*"
+      - "[0-9]+.[0-9]+.[0-9]+"  # matches 7.0.0, 7.0.1 etc. Ignores 7.0.0-beta, 7.0.0-rc1 etc.
+
+concurrency:
+  group: wp-org-deploy
+  cancel-in-progress: false  # let the running deploy finish; don't cancel it mid-SVN-commit
+
 jobs:
-  tag:
-    name: WordPress.org Release
+  build-and-deploy:
+    name: Build & WordPress.org Release
     runs-on: ubuntu-latest
+
     steps:
-    - uses: actions/checkout@master
-    - name: WordPress Plugin Deploy
-      uses: 10up/action-wordpress-plugin-deploy@stable
-      env:
-        SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
-        SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
-        SLUG: woocommerce-abandoned-cart # optional, remove if GitHub repo name matches SVN slug, including capitalization
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      # JS build only. `npm run build` also regenerates translations, which needs
+      # WP-CLI and gettext; translations are built locally and committed instead.
+      - name: Build JS
+        run: npx wp-scripts build
+
+      - name: WordPress Plugin Deploy
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        env:
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SLUG: woocommerce-abandoned-cart

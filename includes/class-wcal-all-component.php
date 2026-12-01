@@ -21,44 +21,20 @@ if ( ! class_exists( 'Wcal_All_Component' ) ) {
 		 */
 		public function __construct() {
 
-			$is_admin = is_admin();
-
-			if ( true === $is_admin ) {
+			if ( is_admin() ) {
 
 				require_once 'component/woocommerce-check/ts-woo-active.php';
-
-				require_once 'component/faq-support/ts-faq-support.php';
 				require_once 'component/upgrade-to-pro/ts-upgrade-to-pro.php';
-				require_once 'component/pro-notices-in-lite/ts-pro-notices.php';
 
 				$wcal_plugin_name        = 'Abandoned Cart Lite for WooCommerce';
 				$wcal_locale             = 'woocommerce-abandoned-cart';
 				$wcal_file_name          = 'woocommerce-abandoned-cart/woocommerce-ac.php';
 				$wcal_plugin_prefix      = 'wcal';
-				$wcal_lite_plugin_prefix = 'wcal';
 				$wcal_plugin_folder_name = 'woocommerce-abandoned-cart/';
-				$wcal_plugin_dir_name    = dirname( untrailingslashit( plugin_dir_path( __FILE__ ) ) ) . '/woocommerce-ac.php';
-				$wcal_plugin_url         = dirname( untrailingslashit( plugins_url( '/', __FILE__ ) ) );
-
-				$wcal_get_previous_version = get_option( 'wcal_previous_version' );
-
-				$wcal_blog_post_link = 'https://www.tychesoftwares.com/abandoned-cart-lite-usage-tracking/';
-
-				$wcal_plugins_page  = 'admin.php?page=woocommerce_ac_page';
-				$wcal_plugin_slug   = 'woocommerce_ac_page';
-				$wcal_pro_file_name = 'woocommerce-abandon-cart-pro/woocommerce-ac.php';
-
-				$wcal_settings_page    = 'admin.php?page=woocommerce_ac_page&action=emailsettings';
-				$wcal_setting_add_on   = 'woocommerce_ac_page';
-				$wcal_setting_section  = 'ac_lite_general_settings_section';
-				$wcal_register_setting = 'woocommerce_ac_settings';
 
 				new Wcal_TS_Woo_Active( $wcal_plugin_name, $wcal_file_name, $wcal_locale );
 
-				$ts_pro_faq = self::wcal_get_faq();
-				new Wcal_TS_Faq_Support( $wcal_plugin_name, $wcal_plugin_prefix, $wcal_plugins_page, $wcal_locale, $wcal_plugin_folder_name, $wcal_plugin_slug, $ts_pro_faq );
-
-				new Ts_Upgrade_To_Pro_AC( $wcal_plugin_name, $wcal_plugin_prefix, $wcal_plugins_page, $wcal_locale, $wcal_plugin_folder_name, $wcal_plugin_slug, $ts_pro_faq );
+				new Ts_Upgrade_To_Pro_AC( $wcal_plugin_name, $wcal_plugin_prefix, $wcal_plugin_folder_name );
 			}
 		}
 
