@@ -1,0 +1,17 @@
+# Dependabot settings for the npm build tooling.
+#
+# Security updates are still raised (they're switched on in the repo settings), but a
+# fix that needs a new major version is skipped: a major bump of @wordpress/scripts
+# or react-router changes the built JS and the minimum WordPress version, so it is
+# done as planned work, not from a bot PR.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # 0 turns off routine version-update PRs; security-update PRs are not affected.
+    open-pull-requests-limit: 0
+    ignore:
+      - dependency-name: "*"
+        update-types: [ "version-update:semver-major" ]
