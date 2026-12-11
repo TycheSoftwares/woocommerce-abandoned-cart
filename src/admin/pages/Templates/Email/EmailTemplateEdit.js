@@ -121,7 +121,12 @@ const LockedRules = () => (
 
 const EmailTemplateEdit = () => {
 	const editMatch = useMatch( '/email-template/email/edit/:id' );
-	const id        = editMatch?.params?.id;
+	const rawId     = editMatch?.params?.id;
+	// The route param is attacker-controllable (a crafted link can smuggle "../"
+	// and "?query" into it), so only a plain positive integer is ever used to
+	// build a REST path. Anything else is treated as an invalid template.
+	const id        = /^[1-9]\d{0,18}$/.test( rawId ?? '' ) ? rawId : undefined;
+	const invalidId = rawId !== undefined && id === undefined;
 	const navigate  = useNavigate();
 	const isEdit    = !! id;
 
@@ -158,6 +163,10 @@ const EmailTemplateEdit = () => {
 	// ── Load template on edit ──────────────────────────────────────────────────
 
 	useEffect( () => {
+		if ( invalidId ) {
+			setNotice( { status: 'error', message: __( 'Invalid template ID.', 'woocommerce-abandoned-cart' ) } );
+			return;
+		}
 		if ( ! isEdit ) return;
 		apiFetch( { path: `/wcal/v1/templates/email/${ id }` } )
 			.then( ( res ) => {
@@ -186,6 +195,7 @@ const EmailTemplateEdit = () => {
 	// ── Save ──────────────────────────────────────────────────────────────────
 
 	const handleSave = async () => {
+		if ( invalidId ) return;
 		setSaving( true );
 		setNotice( null );
 		try {
