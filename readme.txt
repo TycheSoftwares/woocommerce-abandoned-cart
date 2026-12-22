@@ -3,8 +3,8 @@ Contributors: ashokrane, pinal.shah, chetnapatel, tychesoftwares
 Tags: woocommerce cart abandonment, woocommerce cart abandonment recovery, Cart abandonment recovery, Cart abandonment rate, Cart abandonment solutions
 Author URI: https://www.tychesoftwares.com/
 Requires at least: 6.3 or higher
-Tested up to: 7.1.3
-Stable tag: 7.0.0
+Tested up to: 7.2
+Stable tag: 7.0.1
 Requires PHP: 7.3
 License: GPLv2 or late
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -257,6 +257,9 @@ The admin can use the merge code `{{cart.unsubscribe}}' in the email templates. 
 This plugin communicates with our tracking server to send usage data **only** if the user has explicitly opted in to usage tracking. For detailed information about what is tracked, please refer to our [usage tracking documentation](https://www.tychesoftwares.com/docs/woocommerce-abandoned-cart-lite/default-settings/#f-reset-usage-tracking).
 
 == Changelog ==
+
+= 7.0.1 (22.12.2026) =
+* Security - Fixed a Cross-Site Request Forgery (CSRF) vulnerability in the email template editor. Template IDs are now validated before the template is loaded or saved.
 
 = 7.0.0 (08.12.2026) =
 * Enhancement - Rebuilt the plugin admin with a new React-based interface for the Dashboard, Abandoned Orders, Templates, Settings, Reminders Sent, Product Report and FAQ & Support pages.

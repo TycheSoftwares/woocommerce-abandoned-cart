@@ -1,5 +1,8 @@
 *** Abandoned Cart Lite for WooCommerce ***
 
+2026-12-22 – version 7.0.1
+* Security - Fixed a Cross-Site Request Forgery (CSRF) vulnerability in the email template editor. Template IDs are now validated before the template is loaded or saved.
+
 2026-12-08 – version 7.0.0
 * Enhancement - Rebuilt the plugin admin with a new React-based interface for the Dashboard, Abandoned Orders, Templates, Settings, Reminders Sent, Product Report and FAQ & Support pages.
 * Enhancement - Added the wcal_reminder_job_interval filter to change how often the reminder email job runs (default 15 minutes).
